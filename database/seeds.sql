@@ -14,11 +14,12 @@ INSERT INTO students (name, email, phone)
 VALUES
 ('Alice Johnson', 'alice@email.com', '0340000001'),
 ('Bob Williams', 'bob@email.com', '0340000002'),
+('Martin Doue', 'doue@email.com', '0340009000'),  -- virgule manquante corrigée
 ('Charlie Davis', 'charlie@email.com', '0340000003');
 
 -- ========================
 -- INSERT COURSES
--- (Assume instructor_id = 1, 2, 3)
+-- (instructor_id = 1, 2, 3)
 -- ========================
 INSERT INTO courses (title, description, price, duration_hours, instructor_id)
 VALUES
@@ -30,9 +31,13 @@ VALUES
 
 -- ========================
 -- INSERT ENROLLMENTS
--- (Assume student_id & course_id exist)
+-- course_id max = 5, student_id max = 4
 -- ========================
 INSERT INTO enrollments (student_id, course_id, status, payment_status)
 VALUES
 (1, 1, 'active', 'paid'),
-(2, 3, 'pending', 'unpaid');
+(2, 3, 'pending', 'paid'),
+(3, 5, 'active', 'unpaid'),   -- course_id 6 n'existe pas → corrigé en 5
+(2, 5, 'pending', 'paid'),
+(4, 4, 'pending', 'unpaid'),
+(2, 2, 'active', 'unpaid');
